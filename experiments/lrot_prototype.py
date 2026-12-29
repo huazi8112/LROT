@@ -651,7 +651,7 @@ ax.invert_yaxis()
 
 # Panel 6: Loss curves
 ax = axes[1, 2]
-ax.plot(loss_hist, 'b-', linewidth=1.5, label='LROT ($\gamma=0.1$)')
+ax.plot(loss_hist, 'b-', linewidth=1.5, label=r'LROT ($\gamma=0.1$)')
 # Also plot ablation loss curves
 colors = ['gray', 'orange', 'green', 'red']
 for i, g in enumerate(gamma_values):
@@ -661,7 +661,7 @@ for i, g in enumerate(gamma_values):
         max_iter=80, verbose=False
     )
     ax.plot(loss_g, color=colors[i], linewidth=1.0, alpha=0.7,
-            label=f'$\gamma={g:.2f}$')
+            label=rf'$\gamma={g:.2f}$')
 ax.set_title('F. Loss Curves (Ablation)', fontsize=11)
 ax.set_xlabel('Iteration')
 ax.set_ylabel('Loss')
@@ -684,7 +684,7 @@ costs = [r['cost'] for r in ablation_results]
 
 ax[0].bar(range(len(gammas)), accs, color=['gray', 'orange', 'green', 'red'], alpha=0.8)
 ax[0].set_xticks(range(len(gammas)))
-ax[0].set_xticklabels([f'$\gamma={g:.2f}$' for g in gammas])
+ax[0].set_xticklabels([rf'$\gamma={g:.2f}$' for g in gammas])
 ax[0].set_ylabel('Alignment Accuracy')
 ax[0].set_title(r'(A) Region mapping accuracy vs $\gamma$')
 ax[0].set_ylim(0, 1.0)
@@ -693,7 +693,7 @@ for i, v in enumerate(accs):
 
 ax[1].bar(range(len(gammas)), costs, color=['gray', 'orange', 'green', 'red'], alpha=0.8)
 ax[1].set_xticks(range(len(gammas)))
-ax[1].set_xticklabels([f'$\gamma={g:.2f}$' for g in gammas])
+ax[1].set_xticklabels([rf'$\gamma={g:.2f}$' for g in gammas])
 ax[1].set_ylabel('Transport Cost')
 ax[1].set_title(r'(B) Expression transport cost vs $\gamma$')
 for i, v in enumerate(costs):
