@@ -1,8 +1,10 @@
 # 运行与复现
 
-先按[图件入口表](docs/figure_entrypoints_zh.md)选择图号和操作，再按下文准备环境、输入并确认验证范围。
+[English](RUN_REPRO.md) · [快速上手](README_zh.md#快速上手) · [方法与评分](docs/method_zh.md)
 
-在仓库根目录运行。使用 Python 3.10.11。新安装按[已验证任务依赖及锁定清单](docs/clean_environment.md)执行；`requirements.txt` 保留较广的研究环境记录，补齐了此前漏列的两项 PyG CPU 扩展，已有数值依赖版本不变。STAligner 完整训练另需匹配 `provenance/f3_staligner/environment.json` 的外部源码和依赖；以下工具不自动安装或下载。
+新增分析使用[分析索引](revision_analyses/README.md)和 [Files S1–S5](supplementary_files/)。复核图件时，先查看[图件来源与修订说明](revision_analyses/figure_index.md)，再选择[历史图件运行入口](docs/figure_entrypoints_zh.md)。
+
+在仓库根目录运行，建议使用 Python 3.10.11。请按任务选用[切片对齐示例](README_zh.md#对齐自己的切片)、[绘图与训练环境](docs/clean_environment.md)或[原始实验依赖清单](requirements.txt)。完整训练 STAligner 还需要匹配[环境记录](provenance/f3_staligner/environment.json)中的源码和依赖。
 
 ## 1. 准备输入
 
@@ -17,7 +19,7 @@ python tools/verify_inputs.py --dataset cellchat --resource-dir "<已授权资�
 python tools/verify_manifest.py
 ```
 
-只选择运行需要的数据集；缺失或哈希不匹配即报错。新增盘点哈希标识当前本地文件，不补造历史获取/冻结记录。CellChatDB 再分发依据仍待确认，需另行提供有权使用的匹配文件。
+只校验本次运行需要的数据集。输入缺失或校验值不匹配时，检查程序会报告相应文件。CellChatDB 二进制文件需按照[外部资源说明](docs/external_resources.md)另行准备。
 
 ## 2. 导出或重绘图件
 
@@ -32,9 +34,9 @@ python figures/render_current.py --figure F3 --mode records --output-dir "<F3重
 python figures/render_supplement.py --figure S4 --mode records --output-dir "<S4重绘新目录>"
 ```
 
-`asset` 原样导出8张正文图或23张补图，不求解；`records` 用保存输入重绘已支持图件，不等于重新执行实验。正文默认采用 `records`。入口核验文件哈希；补图模式见[补图说明](figures/supplement/README.md)，选图位置见[图件索引](lrot_output/FIGURE_INDEX.md)。
+`asset` 原样导出归档的 8 张正文图或 23 张补图，无需求解。`records` 用保存输入重绘已支持图件，不等于重新执行实验。正文默认采用 `records`。入口核验文件哈希；补图模式见[补图说明](figures/supplement/README.md)，选图位置见[图件索引](lrot_output/FIGURE_INDEX.md)。
 
-S4A 使用保存的四位小数汇总，B/C 像素保留；S19B 使用保存计划及有序坐标/标签，直接以当前批准图保留 B 面板重绘区域以外的像素，不再保留旧模板。字体和环境可能影响绘图字节；重绘失败不能自动改写论文批准图。
+S4A 使用保存的四位小数汇总，B/C 像素保留；S19B 使用保存计划及有序坐标/标签，直接以历史原图保留 B 面板重绘区域以外的像素，不再保留旧模板。字体和环境可能影响绘图字节。请与该案例的历史原图分别核对。
 
 ## 3. 数值案例复现
 
@@ -53,17 +55,12 @@ python experiments/validate_f5_protocol.py --repo-root . --data-dir "<DLPFC目�
 
 F2 曲线命令：`python figures/reconstruct_f2_curves_current.py --output-dir "<F2新目录>"`。计算四条80步诊断曲线；另存的123值主轨迹仍是保留记录，不宣称新运行恢复。F7 输入准备、求解及评分绑定见[案例说明](provenance/f7_prospective/README.md)。
 
-## 4. 检查范围与发布
+## 4. 解释核验结果
 
-[docs/release_readiness.md](docs/release_readiness.md) 集中说明现行证据和限制；新数值验收保存在 `provenance/reproduction_acceptance/summary.json`。文件完整性、图像一致和技术重复均不等于全部实验端到端认证或生物学重复。
+[逐项核验范围](docs/release_readiness.md)列明了重新拟合、对已有结果评分及图件导出的区别。原始对照记录覆盖外部方法和 GO 分析。旧实验名称与皮层切片编号的对应关系见[样本别名表](data/dlpfc_sample_aliases.json)。仓库清单可按[文件核验说明](docs/repository_upload.md)检查。
 
-`RELEASE_FILES.txt` 定义分发范围。用 `python tools/build_release.py --output "<新发布包目录>"` 构建，再在该副本运行 `tools/verify_manifest.py --strict`。Supplementary File S1已纳入`supplementary_files/LROT_Supplementary_Tables_S11_S12.xlsx`；所选30行Supplementary File S2 CSV也已随包。附件编号与 Figure S1/S2 图号不同。新运行输出及原始资源不自动纳入发布。
+## 外部资源
 
-[English](RUN_REPRO.md)
+[固定资源准备说明](docs/external_resources.md)列出了 CellChatDB 数据来源、构建步骤，以及 STAligner 六个训练文件的重建方法。第三方资源各自保留原许可及来源信息。比较结果时请记录实际使用的依赖环境。
 
-## Fixed external-source preparation
-
-See [external_resources.md](docs/external_resources.md) for pinned public CellChatDB acquisition/exact PKL rebuilding and offline reconstruction of the six fixed STAligner training files. The original training source/version/backend gates remain enforced. This source recipe does not certify a new clean dependency installation or recover historical .934.
-
-
-定向核验：两对 DLPFC 的新训练结果为准确率 0.586/0.525，历史嵌入重新评分仍为 0.580/0.518，两套记录分别保留；106 份外部比较计划已核对输入依据并独立评分；固定 GO/MGI 原始文件逐条重建全部 14,584 个检验结果，并与官方当前下载逐字节匹配。入口、命令和边界见[定向核验说明](docs/comparator_verification.md)。这些核验不等于全部论文实验均已端到端复现。
+在原始对照记录中，两对 DLPFC 的新训练结果为准确率 0.586/0.525，历史嵌入重新评分仍为 0.580/0.518，两套记录分别保留。106 份外部比较计划已核对输入依据并独立评分。固定 GO/MGI 原始文件逐条重建全部 14,584 个检验结果，并与官方当前下载逐字节匹配。入口、命令和边界见[定向核验说明](docs/comparator_verification.md)。这些核验不等于全部论文实验均已端到端复现。

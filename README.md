@@ -1,247 +1,99 @@
 # LROT
 
-This directory is an independent repository root. Frozen GO/MGI inputs are bundled
-in `data/go/`, and Supplementary File S1 is bundled in `supplementary_files/`.
-No sibling delivery directories or separate resource archive are required.
-See [repository preparation and checks](docs/repository_upload.md).
+**Ligand–Receptor-Guided Optimal Transport for Spatial Transcriptomics Serial-Section Alignment**
 
-Ligand–receptor-guided optimal transport for spatial transcriptomics section alignment.
+[中文说明](README_zh.md) · [Quick start](#quick-start) · [Align your sections](#align-your-sections) · [Reproduce the analyses](#reproduce-the-analyses) · [Citation](#citation)
 
-LROT combines gene-expression similarity, a manually specified ligand–receptor
-(LR) compatibility prior and within-section spatial structure to obtain a soft
-transport plan between two sections. The package contains the implementation,
-fixed execution protocol, selected saved results, figure inputs and verification
-records. The LROT solver itself does not train a neural network.
+## Graphical abstract
 
-[中文说明](README_zh.md) · [Running guide](RUN_REPRO.md) ·
-[Figure commands](docs/figure_entrypoints.md) · [Verification scope](docs/release_readiness.md)
+![LROT combines non-LR expression, within-section geometry and directed ligand–receptor compatibility. Iterative transport updates produce a soft plan for coordinate projection and sequential stacking.](docs/graphical-abstract.png)
 
-## Package structure
+## Overview
 
-| Location, relative to the code directory | Contents |
-|---|---|
-| `paper_protocol/` | Source verification, explicit numerical binding and the locked execution wrapper |
-| `provenance/numerical_validation_snapshot/code/` | Preserved numerical implementation used by the bound protocol |
-| `experiments/` | Case-specific preparation, solving and evaluation entrypoints |
-| `figures/` | Approved images, saved drawing inputs, manifests and supported renderers |
-| `lrot_output/` | Selected numerical summaries, saved arrays and seed-pair records |
-| `data/`, `cancer_data/`, `dlpfc_data/` | Input identities, checksums, preparation instructions and resource notices |
-| `docs/`, `tools/` | Environment profiles, guides and package/input verification tools |
-| `data/go/` | Fixed ontology and annotation inputs with their provenance and notices |
-| `supplementary_files/` | Supplementary File S1 workbook |
+LROT aligns two tissue sections by assigning each source spot a distribution of weights over target spots. It combines expression similarity, directed ligand–receptor (LR) compatibility and within-section geometry in an entropy-regularized fused Gromov–Wasserstein (FGW) model. The solver runs on a CPU without neural network training.
 
-The original tissue matrices and CellChatDB binaries are obtained separately.
-Manuscript DOCX/PDF files, virtual environments, credentials, upload utilities,
-temporary logs and private backups are not included. Third-party source links in
-the data and licence documentation identify required resources; they are not a
-hosting address for this package.
+**What does the prior change?** Compare the same sections with and without LR guidance. Setting `gamma=0` gives the matched soft FGW baseline. Both fits use the same expression mask, geometry and solver. This comparison is useful when several orientations fit the geometry equally well. Row entropy measures how concentrated a match is. Assess anatomical accuracy separately using annotations.
 
-## Complete method workflow
+[Method and scoring](docs/method.md) · [Numerical implementation](paper_protocol/binding.py) · [LR evidence](docs/lr_resources.md)
 
-### 1. Identify and prepare the inputs
+## Quick start
 
-For sections A and B, prepare ordered spot-by-gene expression arrays, matching
-spot coordinates and a common ordered gene list. Sample identities, barcodes,
-coordinate units, transformations and preprocessing must follow the selected
-case's input binding. Labels are required only for annotation-based evaluation.
+From the repository root, use Python 3.10.11 to check the files and inspect a result. These two commands use only the Python standard library and the bundled records.
 
-Raw counts, transformed expression and retained plotting arrays are different
-inputs. Use the relevant loader and recorded configuration; do not apply a new
-normalization, reorder sampled indices or change precision to match a result.
-Keep each recorded seed, sample direction and gene order fixed.
-
-The [input guide](data/README.md) and [file manifest](data/input_files.json)
-provide source pointers and checksums. DLPFC cases are identified by section IDs;
-breast-cancer cases use Block A Sections 1 and 2. The mouse perturbation case
-uses one measured expression dataset with generated coordinates and imposed
-transformations, rather than two independently measured serial sections.
-Simulation cases follow the fixed design and registered seed-pair file; here
-"registered" means recorded, not preregistered.
-
-### 2. Select the species-specific LR prior
-
-Use the existing mouse or human pair table and its actual weights. These are
-manually assigned compatibility priors, not measured interaction strengths or
-database confidence scores. Missing genes are skipped as implemented; gene
-symbol handling and feature selection remain case-specific. Do not substitute
-another species table or infer orthology from capitalization alone.
-
-Pair-level interpretation and resource limitations are documented in
-[the LR resource guide](docs/lr_resources.md) and
-[the evidence record](data/lr_resource_evidence.json). Supplementary File S1 is
-the [mouse/human workbook](supplementary_files/LROT_Supplementary_Tables_S11_S12.xlsx).
-
-### 3. Construct the expression, LR and spatial channels
-
-The bound numerical source defines the following operations:
-
-* **Expression:** pairwise cosine distance between A and B, divided by its
-  maximum with the implemented numerical guard. The default expression feature
-  mask excludes LR genes. The code's documented all-gene fallback applies when
-  no non-LR feature remains or the relevant gene metadata are absent.
-* **LR compatibility:** form the directed sum
-  `S_raw[i,j] = sum(w[L,R] * expression_A[i,L] * expression_B[j,R])` over available
-  pairs, then min–max normalize it. A constant sum becomes a zero matrix.
-  For nonconstant `S`, the LR cost is `-log(S + 1e-4)`, normalized as in the
-  implementation. A constant LR channel contributes zero cost.
-* **Geometry:** calculate squared Euclidean distances within each section and
-  normalize each distance matrix by its maximum with the implemented guard.
-  The Gromov–Wasserstein cost contains the current-plan-dependent cross term
-  `-2 * D_A @ P @ D_B.T`; it is recomputed and rescaled at every outer update.
-
-The exact implementation is preserved in
-[the bound core](provenance/numerical_validation_snapshot/code/lrot_core.py).
-The root `lrot_core.py` is retained for explicitly identified legacy entries;
-it is not a substitute for the current source-bound execution protocol.
-
-### 4. Solve using the bound numerical protocol
-
-`paper_protocol.binding.bind` verifies the pinned source files and explicitly
-binds the certified balanced solver. `solve_locked` checks the expected input
-identity before executing the selected configuration. See
-[binding.py](paper_protocol/binding.py) and
-[the source manifest](paper_protocol/source_binding.json).
-
-The plan is initialized from uniform marginals, `P = a[:,None] * b[None,:]`.
-For each outer update, the implementation constructs
-
-```text
-C_total = alpha * C_expression + gamma * C_LR
-          + (1 - alpha) * beta * C_GW(P)
-effective_epsilon = reg_ot + beta * reg_gw
+```bash
+python -B tools/verify_repository_package.py
+python -B revision_analyses/paired_accuracy.py
 ```
 
-The inner balanced problem starts with at most 1,000 scaling iterations. If
-needed, the bound implementation applies reduced dual optimization and its
-recorded, bounded feasibility correction. It accepts a plan using the residual
-and certificate checks, rather than optimizer status alone. The wrapper's
-`inner_max_iter=10000` argument does not mean 10,000 initial scaling iterations.
+The first command checks the file inventory, data and source hashes, and local documentation links. The second compares the 30 pairs in [File S2](supplementary_files/Supplementary_File_S2_synthetic_seed_pairs.csv) with the stored Figure 3 scores. It reads existing scores without fitting a model.
 
-The locked wrapper uses absolute marginal tolerance `1e-8`, relative marginal
-tolerance `1e-5` and relative outer-plan-change tolerance `1e-5`. Acceptance can
-occur no earlier than the seventh outer update. Only the wrapper's prescribed
-outer-cap retry is permitted; an unaccepted result must not enter a figure or
-summary. Case-specific parameters, caps and attempt records remain authoritative.
+| Expected result in the controlled four-region simulation | Value |
+|---|---:|
+| Pairs with higher / lower accuracy under LROT | 24 / 6 |
+| Mean accuracy difference, LROT minus soft FGW | +0.140 |
+| Median difference | +0.056 |
 
-The stored `loss` is the implementation's diagnostic cost summary. It is not
-the full entropy-regularized update objective and its curve alone does not prove
-global optimality or convergence. This package does not replace the solver with
-an approximate implementation or tune inputs to a historical displayed value.
+These historical fits used the full prior. Only the designated LR genes carried regional enrichment in the four-region simulation. In the [six-region simulation](figures/supplement/inputs/S8.json), LROT and soft FGW had similar mean accuracy. On the [four cortical pairs](figures/supplement/inputs/S18_table_values.json), LROT at `gamma=0.1` reduced row entropy in all four comparisons with soft FGW. Layer accuracy rose in one pair and fell in three.
 
-### 5. Map coordinates and, where applicable, stack sections
+## Align your sections
 
-For the A-to-B barycentric mapping, row-normalize the plan and calculate
-`mapped_A = (P / row_sums(P)) @ coordinates_B`, with the numerical guard used by
-the corresponding entrypoint. The reverse mapping uses column normalization
-and the transposed plan. They have different spot identities and directions.
+Use a separate Python 3.10.11 environment. The [alignment dependencies](docs/environments/alignment.txt) include `openpyxl` to read the prior workbook. The [environment guide](docs/clean_environment.md) lists separate profiles for plotting and comparator training.
 
-Check shapes, finite/nonnegative entries, marginal residuals and zero-mass
-rows/columns before interpreting a saved plan. Serial stacking applies the
-specified pairwise mappings and transformations in their recorded order; a
-single pairwise result does not reproduce an entire 3D experiment.
-
-### 6. Evaluate with the selected metric and direction
-
-| Metric | Definition and boundary |
-|---|---|
-| Soft label-transfer accuracy / ARI | Row-normalized transport transfers B's known layer labels to A; compare the resulting labels with A. Requires annotations and is not correspondence ground truth. |
-| Hard transport matching | Select the maximum-mass target in each row and compare labels. Distinct from soft transfer. |
-| Aligned-coordinate nearest-neighbour accuracy | Barycentrically map A, find the nearest original B coordinate and compare labels. Distinct from maximum transport matching. |
-| Row entropy | Mean entropy of the row-normalized plan. Lower entropy means greater concentration, not automatically greater accuracy. |
-| Same-label transport mass | Fraction of transported mass joining equal labels. Distinct from spot-level accuracy. |
-| Case-specific scores and summaries | Use the bound score, mask, denominators, sorting order and aggregation; summary means cannot recover per-spot arrays. |
-
-Do not combine these metrics into one ranking or treat annotation-derived
-scores as calibrated probabilities. STAligner embedding evaluation is a separate
-pipeline; its complete training protocol and dependencies are separately pinned.
-Runtime statements must identify preparation/solve/scoring boundaries and the
-actual hardware and repetitions; a single local observation is not a general
-speed comparison.
-
-### 7. Save, verify and generate figures
-
-Preserve the input file and ordered-array identities, parameters, seeds, source
-hashes, environment, complete attempts/diagnostics, saved plan, metrics and logs.
-Generate new outputs in a fresh directory outside the package. Keep historical
-results intact and distinguish a new execution from retained historical data.
-
-Figure generation has three separate modes: approved-asset export, supported
-drawing from saved results, and case-specific numerical recomputation. The
-[figure command table](docs/figure_entrypoints.md) and manifests identify the
-scope of each figure. Copying an approved PNG is not an experimental rerun.
-
-## Environment and quick start
-
-The recorded environment is Python 3.10.11 on Windows 11 / AMD64. Use
-[the tested environment guide](docs/clean_environment.md) and task-specific
-[dependency profiles](docs/environments/). The broader
-[requirements.txt](requirements.txt) inventory is not a guarantee that every
-external method is prepared. No entrypoint installs dependencies automatically.
-
-Run the following from the code directory. Choose output directories that do
-not already exist; the examples below export approved images without solving.
-
-```powershell
-python tools/verify_manifest.py --strict
-python tools/verify_inputs.py --list
-python figures/render_current.py --list
-python figures/render_supplement.py --list
-python figures/render_current.py --mode asset --output-dir "..\..\lrot_main_assets"
-python figures/render_supplement.py --mode asset --output-dir "..\..\lrot_supp_assets"
+```bash
+python -m pip install -r docs/environments/alignment.txt
+python -B revision_analyses/prior/priors.py --smoke-output ../lrot-example
 ```
 
-To draw the supported F2 panel from retained records, rather than solve again:
+The example fits four spots per section for each species and checks both marginal sums. Choose a new output directory outside the repository for each run.
 
-```powershell
-python figures/render_current.py --figure F2 --mode records --output-dir "..\..\lrot_F2_records"
+For your own data, prepare two dense spot-by-gene arrays with identical, unique gene symbols in the same order. Supply a two-column coordinate array in spot order for each section. This example uses the recommended human prior.
+
+```python
+from paper_protocol.binding import bind
+from revision_analyses.prior.priors import fit_recommended
+
+source = {"expr": expr_a, "coords": xy_a, "gene_names": genes}
+target = {"expr": expr_b, "coords": xy_b, "gene_names": genes}
+solver = bind("../lrot-human")
+plan, loss = fit_recommended(solver, source, target, species="human", gamma=0.1)
+
+weights = plan / plan.sum(axis=1, keepdims=True)
+mapped_xy = weights @ xy_b
 ```
 
-This retains A–E and the separate 123-value trace; it reconstructs the supported
-panel F from saved diagnostic histories. Other figures have different boundaries.
-Exact raster identity also depends on the pinned drawing environment and fonts.
+Each row of `mapped_xy` gives the projected location of one source spot. Fitting requires no labels. For layer voting, supply target labels. To measure layer accuracy, also supply source labels. See the [input conventions and worked examples](revision_analyses/prior/README.md#inspect-or-use-the-recommended-prior).
 
-## Explicit numerical entrypoints
+### Choose the prior
 
-The following are examples for deliberate numerical work, not automatic setup.
-They require their stated data and runtime. This packaging operation executes
-none of them.
+For new analyses, `fit_recommended` reads `Reduced_priors` from [File S1](supplementary_files/LROT_Supplementary_Tables_S11_S12.xlsx). It omits *NTNG1*–*NTRK2* in humans and *Ntng1*–*Ntrk2* in mice because direct binding remains unverified. To reproduce a reported fit, use the prior specified for that analysis.
 
-```text
-python experiments/supp/synthetic_seed_robustness.py --verify-only
-python experiments/supp/synthetic_seed_robustness.py --run --solver revalidated --output-dir "<new-30-pair-output>"
-python experiments/validate_f5_protocol.py --repo-root . --data-dir "<DLPFC-directory>" --output-dir "<new-F5-output>"
-python experiments/run_real_visium.py --solver revalidated --input-h5 "<mouse-H5>" --output-dir "<new-mouse-output>"
-```
+| Species | Full worksheet | Full pairs | Recommended pairs | Genes excluded from the expression cost in both fits |
+|---|---|---:|---:|---:|
+| Human | `S12_human` | 68 | 67 | 115 |
+| Mouse | `S11_mouse` | 61 | 60 | 109 |
 
-The 30-pair command performs 60 fresh solves when used without checkpoint reuse.
-F3/STAligner and F7 have separate preparation, execution and evaluation steps;
-follow [the running guide](RUN_REPRO.md) and
-[the F7 guide](provenance/f7_prospective/README.md). Do not run a historical
-driver's `main` as a shortcut to the bound protocol.
+Keep at least one gene outside the full exclusion list. The [weight-selection guide](revision_analyses/gamma/README.md) explains how to choose `gamma` from expression agreement when labels are unavailable.
 
-## Resources, attachments and verification scope
+## Reproduce the analyses
 
-Supplementary File S2 is **one CSV with 30 seed pairs**, not 30 CSV files:
-[S2](lrot_output/s23_support/Supplementary_File_S2_synthetic_seed_pairs.csv).
-Other experiment seeds are recorded in their own configurations and evidence.
+| Task | Start here | Data or output |
+|---|---|---|
+| Check orientation and regional accuracy | [Four-region simulations](revision_analyses/orientation/README.md) | [File S2](supplementary_files/Supplementary_File_S2_synthetic_seed_pairs.csv) and the orientation sheets in File S5 |
+| Compare full and reduced priors | [Mouse and human fits](revision_analyses/prior/README.md) · [Full-scale cortex](revision_analyses/prior/README.md#full-scale-comparison) | [File S1](supplementary_files/LROT_Supplementary_Tables_S11_S12.xlsx) and [File S5](supplementary_files/Supplementary_File_S5_revision_analyses.xlsx) |
+| Inspect parameters, timing and memory | [Benchmark procedures](revision_analyses/benchmarks/README.md) | [File S3](supplementary_files/Supplementary_File_S3_parameter_index.csv) · [File S4](supplementary_files/Supplementary_File_S4_parameter_records.csv) · File S5 |
+| Trace a figure to its inputs | [Figure sources](revision_analyses/figure_index.md) · [Rendering commands](docs/figure_entrypoints.md) | Archived images and plot inputs in [figures/](figures/) |
 
-The fixed [GO resources](data/go/README.md) are included with their source
-records and checksums. Tissue data and CellChatDB binaries remain external.
-Retain the resource-specific licence and attribution; project MIT does not
-relicense third-party materials. See [external resources](docs/external_resources.md).
+The [running guide](RUN_REPRO.md) separates numerical fits, scoring saved outputs and exporting archived figures. The figure index explains where the revised artwork differs from those exports. See [verification scope](docs/release_readiness.md) for the checks available for each case.
 
-Package integrity, approved-image identity, saved-result plotting, independent
-saved-array scoring and raw-input-to-solver reproduction are different levels.
-Their existing case-specific evidence and limitations remain available in
-[the verification guide](docs/release_readiness.md). Not every paper experiment
-is certified end to end, and technical repetition is not biological replication.
-Historical case identifiers are retained for traceability.
+**Data.** The repository includes [Files S1–S5](supplementary_files/), [fixed GO/MGI resources](data/go/README.md) and selected [saved results](lrot_output/). Obtain raw tissue inputs and CellChatDB binaries separately using the [data guide](data/README.md) and [external resource instructions](docs/external_resources.md).
 
-## Licence and snapshot identification
+## Citation
 
-LROT source code is covered by [LICENSE](LICENSE). Identify this local snapshot
-using [LOCAL_VERSION.json](LOCAL_VERSION.json), [RELEASE_FILES.txt](RELEASE_FILES.txt)
-and the supplied checksum manifests. The download archive has a separate checksum.
-[CITATION.cff](CITATION.cff) retains the existing collective contributor entry;
-this package does not invent personal authorship, a public hosting address,
-a formal software release or an archive DOI.
+Linyu Zhang, Jingwen Zhang, Haixiong Li and Haohua Wang. *LROT: Ligand–Receptor-Guided Optimal Transport for Spatial Transcriptomics Serial-Section Alignment* [software].
+
+- **Original release** · [v1.0.1](https://github.com/huazi8112/LROT/tree/v1.0.1) is archived on Zenodo under [10.5281/zenodo.23529394](https://doi.org/10.5281/zenodo.23529394).
+- **Updated analyses** · Cite the software using [CITATION.cff](CITATION.cff) and report the Git commit you used. The original archive predates the [additional analyses](revision_analyses/README.md).
+
+## License
+
+The LROT code is available under the [MIT License](LICENSE). Third-party data and software retain their [original terms and attribution](docs/external_resources.md).

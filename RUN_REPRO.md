@@ -1,8 +1,10 @@
-# Running and reproduction
+# Running the analyses
 
-Choose a task using the [figure entrypoint table](docs/figure_entrypoints.md), then follow the setup and evidence boundaries below.
+[中文](RUN_REPRO_zh.md) · [Quick start](README.md#quick-start) · [Method and scoring](docs/method.md)
 
-Run commands at the repository root. Use Python 3.10.11. For a new installation follow [the tested task profiles and lock](docs/clean_environment.md); `requirements.txt` retains the broader research inventory and now includes the two previously omitted fixed PyG CPU extensions. Existing numerical version pins are unchanged. Full STAligner training additionally requires the external source bytes and versions in `provenance/f3_staligner/environment.json`. No tool below installs or downloads dependencies automatically.
+For the additional analyses, follow the [analysis index](revision_analyses/README.md) and use [Files S1–S5](supplementary_files/). For a figure, check its [source and revision notes](revision_analyses/figure_index.md) before using the [archived rendering commands](docs/figure_entrypoints.md).
+
+Use Python 3.10.11 and run commands from the repository root. The [alignment example](README.md#align-your-sections), [plotting and training profiles](docs/clean_environment.md) and [research dependency inventory](requirements.txt) serve different purposes. Full STAligner training also needs the sources and versions specified in [its environment record](provenance/f3_staligner/environment.json).
 
 ## 1. Prepare and check inputs
 
@@ -32,9 +34,9 @@ python figures/render_current.py --figure F3 --mode records --output-dir "<new-F
 python figures/render_supplement.py --figure S4 --mode records --output-dir "<new-S4-drawing-directory>"
 ```
 
-Asset mode exports all eight main or 23 supplementary approved images without solving. Records mode draws supported figures from pinned saved inputs; it is not a new numerical experiment. Main figures default to records mode. Figure/input hashes are checked before use. See [supplementary modes](figures/supplement/README.md) and the [figure index](lrot_output/FIGURE_INDEX.md).
+Asset mode exports all eight main or 23 supplementary archived images without solving. Records mode draws supported figures from pinned saved inputs; it is not a new numerical experiment. Main figures default to records mode. Figure/input hashes are checked before use. See [supplementary modes](figures/supplement/README.md) and the [figure index](lrot_output/FIGURE_INDEX.md).
 
-S4A uses retained four-decimal summaries and preserves B/C pixels. S19B uses a saved transport plan and ordered coordinates/labels; the current approved image supplies protected pixels outside the redrawn B interior. Font/runtime differences can affect drawing bytes. Failure never authorizes replacing the approved manuscript image.
+S4A uses retained four-decimal summaries and preserves B/C pixels. S19B uses a saved transport plan and ordered coordinates/labels; the archived image supplies protected pixels outside the redrawn B interior. Font/runtime differences can affect drawing bytes. Compare the output against the archived image for that case.
 
 ## 3. Reproduce numerical cases
 
@@ -53,17 +55,10 @@ The 30-pair `--run` performs 60 fresh solves without checkpoint reuse. F3 `verif
 
 F2 curves: `python figures/reconstruct_f2_curves_current.py --output-dir "<new-F2-directory>"`. Four 80-update diagnostic histories are calculated; the separate 123-value trace is retained, not claimed freshly reproduced. F7 preparation/execution and scoring bindings are documented in [the case guide](provenance/f7_prospective/README.md).
 
-## 4. Interpret checks and package outputs
+## 4. Interpret results
 
-[docs/release_readiness.md](docs/release_readiness.md) is the single summary of current evidence and limitations; `provenance/reproduction_acceptance/summary.json` preserves fresh numerical acceptance. Do not interpret package integrity, image equality or technical repeats as full-repository certification or biological replication.
+The [case-by-case checks](docs/release_readiness.md) distinguish fresh fits, rescoring and figure export. The [original comparison records](docs/comparator_verification.md) cover the comparator runs and GO analysis. The [sample alias table](data/dlpfc_sample_aliases.json) links older run names to cortical section IDs. Use the [package checks](docs/repository_upload.md) to inspect the repository inventory.
 
-`RELEASE_FILES.txt` defines distribution. Build a new package with `python tools/build_release.py --output "<new-package-directory>"`, then run its `tools/verify_manifest.py --strict`. Supplementary File S1 is bundled in `supplementary_files/LROT_Supplementary_Tables_S11_S12.xlsx`; the selected 30-row Supplementary File S2 CSV is also bundled. These attachment identifiers are distinct from Figures S1 and S2. New run outputs and raw resources are not automatically added to the package.
+## External resources
 
-[中文](RUN_REPRO_zh.md)
-
-## Fixed external-source preparation
-
-See [external_resources.md](docs/external_resources.md) for pinned public CellChatDB acquisition/exact PKL rebuilding and offline reconstruction of the six fixed STAligner training files. The original training source/version/backend gates remain enforced. This source recipe does not certify a new clean dependency installation or recover historical .934.
-
-
-Targeted verification: see [comparator and GO audit](docs/comparator_verification.md). This adds independent scoring/input records and two fresh DLPFC neural runs; it is not whole-paper certification.
+See [fixed resource preparation](docs/external_resources.md) for the CellChatDB source and the recipe for the six STAligner training files. These files have separate terms and source identifiers. Record the exact dependency environment used for a comparison.

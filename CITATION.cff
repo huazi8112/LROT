@@ -1,16 +1,29 @@
 cff-version: 1.2.0
-message: "Please cite the associated LROT study and identify this local code snapshot using its supplied file manifests. The existing collective contributor entry is retained."
-title: "LROT: ligand-receptor-guided optimal transport for spatial transcriptomics slice alignment"
-abstract: "Reference implementation of LROT, which embeds a manually specified gene-pair compatibility prior as a third cost channel in an entropy-regularised fused Gromov-Wasserstein framework for spatial transcriptomics section alignment, together with locked figure assets and selected saved results; the numerical execution wrapper is source-bound and its portable loading has been verified; fixed-case evidence does not establish full-repository end-to-end reproduction."
+message: "Please cite LROT and report the Git commit or release tag used in your analysis."
 type: software
+title: "LROT: Ligand–Receptor-Guided Optimal Transport for Spatial Transcriptomics Serial-Section Alignment"
 authors:
-  - name: "LROT authors"
-license: MIT
-version: "paper-aligned-release-candidate"
+  - family-names: Zhang
+    given-names: Linyu
+  - family-names: Zhang
+    given-names: Jingwen
+  - family-names: Li
+    given-names: Haixiong
+  - family-names: Wang
+    given-names: Haohua
+repository-code: "https://github.com/huazi8112/LROT"
+abstract: >-
+  LROT aligns serial tissue sections profiled by spatial transcriptomics.
+  It combines gene-expression similarity, directed ligand–receptor compatibility
+  and within-section geometry in an entropy-regularized fused Gromov–Wasserstein
+  model. The resulting soft transport plan supports coordinate projection
+  and assessment of correspondence ambiguity.
 keywords:
   - spatial transcriptomics
   - optimal transport
-  - Gromov-Wasserstein
-  - ligand-receptor
-  - section alignment
+  - fused Gromov–Wasserstein
+  - ligand–receptor interactions
+  - serial-section alignment
+  - spatial correspondence
   - 3D reconstruction
+license: MIT
