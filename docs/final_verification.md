@@ -1,5 +1,7 @@
 # Selected-result verification
 
+This October 2026 check uses the table numbering and figure versions of the original study. The current software authors are listed in [CITATION.cff](../CITATION.cff).
+
 This check supplements the earlier [verification scope](release_readiness.md). It changes no computational source, formula, adopted image or experimental result. [Summary](../provenance/final_verification_20261016/summary.json) and [detailed checks](../provenance/final_verification_20261016/checks.json) record the measured scope.
 
 | Item | Check and result |
@@ -19,7 +21,7 @@ No new solver or training run was launched for this check. Independent saved-pla
 
 Three byte-identical file pairs under `provenance/f3_staligner/` are retained intentionally: embeddings, independently recorded scores and loss histories belong to two complete technical executions. Deleting one would remove the evidence of deterministic repetition. Historical manifests and source-bound numerical files also preserve distinct provenance or executable roles.
 
-Author names/order, public version and repository/current archive identifiers still need confirmation. This candidate retains honest limits and does not claim whole-paper end-to-end reproduction or final submission approval.
+At the time of this check, the software authors, public version and archive identifiers awaited confirmation. This candidate retains honest limits and does not claim whole-paper end-to-end reproduction or final submission approval.
 
 ## Package code/naming/privacy review
 
@@ -27,4 +29,4 @@ The final archive was checked for missing allowlist members, active figure/sourc
 
 One unreferenced historical CellChat log explicitly labelled superseded (2,094-pair convention) is omitted from this delivery; the original remains in local history. The retained selected CellChat summary and all computational sources, arrays and approved images are preserved. Actual archive member paths now use ASCII names, with no case-insensitive collisions or Windows-reserved components. Historical identifiers and provenance dates remain where they describe scientific records. Descriptive historical script numbers are mapped through the figure entrypoint table.
 
-These are scoped code/package checks, not a proof that every external dataset has been bundled or every experimental condition rerun. Raw tissue data, CellChat binaries and the complete run archive remain separately prepared inputs as documented. Formal author/version/repository citation metadata still needs author confirmation.
+These are scoped code/package checks, not a proof that every external dataset has been bundled or every experimental condition rerun. Raw tissue data, CellChat binaries and the complete run archive remain separately prepared inputs as documented. Publication metadata were outside the scope of this check.

@@ -1,10 +1,12 @@
-# Figure entrypoints
+# Archived figure entrypoints
+
+For the updated analyses and changes to the artwork, see the [figure source index](../revision_analyses/figure_index.md). The commands here refer to the archived figure set.
 
 [中文](figure_entrypoints_zh.md)
 
 Run from the repository root using the recorded environment. This table lists supported primary entries, not every legacy helper. Replace `<out>` with a fresh directory outside the repository; use a different directory for each invocation. Replace `<S>` with one figure ID from its row. Font placeholders require local files matching the manifest hashes. Raw-input and dependency placeholders refer to separately prepared, hash-matched resources; no command downloads them automatically.
 
-Check package integrity first, then use the copy-only commands for exact approved images. These commands do not run experiments:
+Check package integrity first, then use the copy-only commands for exact archived images. These commands do not run experiments:
 
 ```text
 python tools/verify_manifest.py
@@ -12,7 +14,7 @@ python figures/render_current.py --mode asset --output-dir "<new-main-assets>"
 python figures/render_supplement.py --mode asset --output-dir "<new-supplement-assets>"
 ```
 
-Inputs below are primary inputs, not exhaustive file lists. Complete executable pins are in the [main manifest](../figures/current_release/figure_manifest.json) and [supplement manifest](../figures/supplement/figure_manifest.json); approved image identities are in the [31-image index](../figures/current_release/FINAL_PAPER_IMAGE_INDEX.csv). Source filenames can contain historical figure numbers; use the figure IDs in this table.
+Inputs below are primary inputs, not exhaustive file lists. Complete executable pins are in the [main manifest](../figures/current_release/figure_manifest.json) and [supplement manifest](../figures/supplement/figure_manifest.json); archived image identities are in the [31-image index](../figures/current_release/FINAL_PAPER_IMAGE_INDEX.csv). Source filenames can contain historical figure numbers; use the figure IDs in this table.
 
 | Figure / task | Command | Primary inputs | Verification scope |
 |---|---|---|---|

@@ -1,6 +1,6 @@
 # Verification scope
 
-Package and image identities are recorded in `LOCAL_VERSION.json` and the figure manifests. Package integrity and approved-image export do not certify numerical reproduction. Document/PDF hashes retained in the evidence identify their stated historical baselines; manuscripts are not included and this local packaging operation does not certify a later manuscript.
+Use the [file manifest](../MANIFEST.sha256) for this snapshot and the [figure source index](../revision_analyses/figure_index.md) for updated artwork. The checks below refer to the original study records. The [additional analyses](../revision_analyses/README.md) have their own inputs and result sheets.
 
 | Case | Evidence and boundary |
 |---|---|
@@ -20,17 +20,17 @@ Using this package:
 1. Distribute the allowlist plus its two manifests; verify the clean directory strictly. Raw inputs, private backups, manuscripts and old Git history remain excluded.
 2. Prepare hash-matched external inputs as described in [data/README.md](../data/README.md). CellChatDB now has a verified matching public commit (declared GPL-3) and byte-exact PKL reconstruction, documented in [fixed external resources](external_resources.md). Its binaries remain outside the MIT code package. Original acquisition/freeze dates and other unresolved resource records remain explicitly unknown.
 3. Keep the pinned STAligner dependency requirements and technical-repeat scope. The bundled upstream MIT source plus disclosed patch reconstruct the exact six training files offline; follow [fixed external resources](external_resources.md). No automatic upstream substitution or backend change is permitted.
-4. When comparing a manuscript with the included assets, identify its exact DOCX/PDF files and check figure/caption consistency. File-package hashes alone do not establish document synchronization.
-5. Identify this local snapshot by the supplied file manifests. `CITATION.cff` retains its existing collective contributor entry; no public hosting address or archive DOI is assigned here.
+4. For a revised figure, follow the [source index](../revision_analyses/figure_index.md) to the appropriate data or script.
+5. Use the [software citation](../CITATION.cff) and record the Git commit. The Zenodo archive identifies the original release.
 
-No full-repository end-to-end certification or general comparator ranking is claimed. Local preparation does not perform or authorize a remote push.
+These checks cover the listed tasks. Technical repeats use fixed inputs and do not add biological replicates.
 
 Fixed external-source resolution: matching public CellChatDB RDA acquisition and exact derived PKL rebuilding passed. Official STAligner source plus the disclosed patch reconstructed all six training files; one complete source-isolated 1000-step run reproduced .930, ARI .853502856, all losses, returned embedding and final weight tensors. The recorded dependency environment was reused; no fresh dependency installation is certified. See [source reconstruction evidence](../provenance/f3_staligner/source_rebuild_verification.json).
 
 Subsequent clean-dependency verification: a new venv with no system/user site packages installed the fixed dependencies from public package sources, then completed the fixed 1000-step F3 run. Accuracy .930, ARI .853502856, returned embedding, all losses and final weight tensors match. Earlier statements about dependency reuse describe the earlier check only. See [clean-environment evidence](../provenance/clean_environment/verification.json). Cross-platform and whole-paper certification remain outside this scope.
 
-Selected-result update: [Table 1/Table 2, S18-S20 and F5/F7 checks](final_verification.md) extend the saved-plan verification evidence. Table 2 now includes raw-input-bound scoring for both donors; this does not imply new donor-2 optimisation or all-condition certification.
+The [saved-plan checks](final_verification.md) use the original numbering for Tables 1–2, Tables S18–S20 and Figures 5 and 7. The cortical comparison verifies the scoring inputs for both donors. The second donor was scored from saved plans.
 
-## Independent repository distribution
+## Repository contents
 
-The current allowlist includes frozen GO/MGI inputs and the S1 workbook inside this repository. No sibling resource/attachment directory is needed. Historical companion-package and earlier inventory records remain unchanged evidence of their own scope; `RELEASE_FILES.txt` and the current manifests define this package. Current official DLPFC donor names are mapped to retained run aliases in [data/dlpfc_sample_aliases.json](../data/dlpfc_sample_aliases.json). This packaging/naming change does not revalidate all experiments or resolve the biological-prior, authorship or formal archival-release questions.
+The [package guide](package_contents.md) lists the fixed GO/MGI resources, Files S1–S5 and inputs that must be obtained separately. The [sample aliases](../data/dlpfc_sample_aliases.json) map the original run names to the cortical samples. Historical inventory counts refer to their own snapshots.
