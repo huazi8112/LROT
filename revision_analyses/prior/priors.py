@@ -4,6 +4,7 @@ import ast
 import json
 import math
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -83,7 +84,8 @@ def fit_recommended(wrapper, source, target, species, gamma=0.1, workbook=WORKBO
     for gene in genes:
         if gene.casefold() in expected_case and gene != expected_case[gene.casefold()]:
             raise ValueError(f"Use the {species} gene spelling {expected_case[gene.casefold()]!r}")
-    if not set(genes).difference(mask):
+    available = set(genes)
+    if not available.difference(mask):
         raise ValueError("The expression cost requires at least one non-LR gene outside the full prior mask.")
     annotated = all(section.get("region_labels") is not None for section in (source, target))
     sections = []
@@ -93,6 +95,15 @@ def fit_recommended(wrapper, source, target, species, gamma=0.1, workbook=WORKBO
         coords = np.asarray(section["coords"])
         if expr.ndim != 2 or expr.shape[1] != len(genes) or coords.shape != (expr.shape[0], 2):
             raise ValueError("Expected one expression column per gene and two coordinates per spot")
+        if not len(expr) or expr.dtype.kind not in "iuf" or coords.dtype.kind not in "iuf":
+            raise ValueError("Expected nonempty, real-valued expression and coordinate arrays")
+        if not np.isfinite(expr).all() or not np.isfinite(coords).all():
+            raise ValueError("Expression and coordinates must be finite")
+        # The product in the archived scorer is formed before the weight is applied.
+        if expr.dtype.kind in "iu":
+            expr = expr.astype(np.float64)
+        elif expr.dtype.itemsize < 4:
+            expr = expr.astype(np.float32)
         section.update(expr=expr, coords=coords, n_spots=len(expr))
         if annotated:
             labels = np.asarray(original["region_labels"])
@@ -106,6 +117,20 @@ def fit_recommended(wrapper, source, target, species, gamma=0.1, workbook=WORKBO
         sections.append(section)
     score = human_functions()[0] if species == "human" else wrapper.core.compute_lr_strength_matrix
     strength, _ = score(*sections, reduced)
+    if gamma != 0:
+        matched = sum(lig in available and rec in available for lig, rec in reduced)
+        if not matched:
+            warnings.warn(
+                f"Matched 0 of {len(reduced)} recommended {species} LR pairs. "
+                "LR guidance is inactive. Check the species and gene symbols.",
+                UserWarning, stacklevel=2,
+            )
+        elif not np.any(strength):
+            warnings.warn(
+                f"Matched {matched} of {len(reduced)} recommended {species} LR pairs, "
+                "but the LR score is constant. LR guidance is inactive.",
+                UserWarning, stacklevel=2,
+            )
     return wrapper.solver(*sections, strength, alpha=0.5, beta=0.3, gamma=gamma,
                           reg_ot=0.01, reg_gw=0.01, max_iter=200,
                           lr_gene_list=mask, verbose=False)

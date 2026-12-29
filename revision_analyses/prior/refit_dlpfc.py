@@ -10,6 +10,9 @@ import sys
 import threading
 import time
 
+if not __debug__:
+    raise RuntimeError("This refit requires assertion checks. Disable Python optimization (-O or -OO).")
+
 for key in ('MKL_NUM_THREADS','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS'):
     os.environ[key]='2'
 os.environ.update(MPLBACKEND='Agg',PYTHONDONTWRITEBYTECODE='1')

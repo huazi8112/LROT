@@ -9,11 +9,11 @@ These entry points reproduce the four sampled DLPFC comparisons and the mouse pe
 
 The reader checks each retained entry's coefficient, position in the original worksheet and mask size. Both fits exclude the gene symbols in the **full** worksheet from the expression-only cost. Removing an entry changes the directed compatibility score and its normalization. Genes belonging only to the omitted entry continue to be excluded from the expression channel.
 
-`fit_recommended` requires at least one input gene outside this full exclusion mask to compute the expression cost.
+`fit_recommended` requires at least one input gene outside this full exclusion mask to compute the expression cost. Supply finite, real-valued matrices with at least one spot per section. Before computing LR products, the helper converts integer counts to float64 and float16 expression values to float32. It preserves float32 and float64 inputs. With a nonzero LR weight, a warning distinguishes missing ligand–receptor pairs from a constant LR score. In either case the LR term provides no positional information.
 
 The human scoring function used by both the tissue scripts and `fit_recommended` returns zero normalized strength when every source–target pair has the same score (Eq. 2). A constant matrix therefore contributes zero LR cost. Scores with positive range use the original min–max calculation. The frozen F7 reference records the earlier source-file hash; its input check also accepts the constant-score fix and still requires an exact match to the recorded LR matrix.
 
-Run the commands below from the package root. They use the existing Python numerical environment and `openpyxl` to read S1. The bound numerical solver also uses NumPy, SciPy, Matplotlib and threadpoolctl. The cortical fits use Scanpy and its HDF5 reader, scikit-learn for ARI and psutil for memory observations. Use an appropriate new output directory outside the package for each command that takes an output path.
+Run the commands below from the package root. Both refit drivers require Python assertions. Use the default interpreter settings without `-O`, `-OO` or `PYTHONOPTIMIZE`. They use the existing Python numerical environment and `openpyxl` to read S1. The bound numerical solver also uses NumPy, SciPy, Matplotlib and threadpoolctl. The cortical fits use Scanpy and its HDF5 reader, scikit-learn for ARI and psutil for memory observations. Use an appropriate new output directory outside the package for each command that takes an output path.
 
 ## Inspect or use the recommended prior
 

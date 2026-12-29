@@ -7,6 +7,9 @@ import hashlib
 import argparse
 from pathlib import Path
 
+if not __debug__:
+    raise RuntimeError("This refit requires assertion checks. Disable Python optimization (-O or -OO).")
+
 for name in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
     os.environ[name] = "2"
 os.environ['MPLBACKEND'] = 'Agg'
