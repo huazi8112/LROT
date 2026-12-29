@@ -1,0 +1,373 @@
+{
+  "prepared": {
+    "raw_sha256": {
+      "151507_filtered_feature_bc_matrix.h5": "686521ab02a68dfdd810c3cde26daea2257d016c8047859877ffb8c7ac5bdd01",
+      "151507_tissue_positions_list.txt": "5c5be4dcd51c914bad02634f1ed2d96bd0c200ae487e236f644d94ded983efd0",
+      "151508_filtered_feature_bc_matrix.h5": "48ab74b340c79f19070e433b8b7db67932a6e889d421a691f70293587fff0621",
+      "151508_tissue_positions_list.txt": "cf10de46b124381a2cd28dbe3e8bdcfa469ceb5659f26de1039c9a5b9da1a257",
+      "barcode_level_layer_map.tsv": "b5d81f0e61810bb74d8a02495eda8f84e0eb9335211dcdd03513d747036e5ca9"
+    },
+    "mask": [
+      "ACVR1",
+      "ARTN",
+      "BDNF",
+      "BMP2",
+      "BMP4",
+      "BMP7",
+      "BMPR1A",
+      "BMPR2",
+      "BTC",
+      "CCL2",
+      "CCL5",
+      "CCR2",
+      "CCR5",
+      "CDH1",
+      "CDH2",
+      "COL1A1",
+      "CXCL12",
+      "CXCL13",
+      "CXCR4",
+      "CXCR5",
+      "DHH",
+      "DLL1",
+      "DLL4",
+      "EFNA1",
+      "EFNA5",
+      "EFNB1",
+      "EFNB2",
+      "EGF",
+      "EGFR",
+      "EPHA3",
+      "EPHA4",
+      "EPHB2",
+      "EPHB4",
+      "ERBB2",
+      "ERBB3",
+      "ERBB4",
+      "EREG",
+      "FGF10",
+      "FGF2",
+      "FGF8",
+      "FGF9",
+      "FGFR1",
+      "FGFR2",
+      "FLT1",
+      "FZD1",
+      "FZD10",
+      "FZD5",
+      "GDNF",
+      "GFRA1",
+      "GFRA2",
+      "GFRA3",
+      "HBEGF",
+      "HGF",
+      "IGF1",
+      "IGF1R",
+      "IGF2",
+      "IHH",
+      "IL1B",
+      "IL1R1",
+      "ITGA2",
+      "ITGAV",
+      "JAG1",
+      "JAG2",
+      "KDR",
+      "L1CAM",
+      "LRP8",
+      "MET",
+      "NCAM1",
+      "NGF",
+      "NOTCH1",
+      "NOTCH2",
+      "NOTCH4",
+      "NRG1",
+      "NRP1",
+      "NRP2",
+      "NRTN",
+      "NTF3",
+      "NTNG1",
+      "NTRK1",
+      "NTRK2",
+      "NTRK3",
+      "PDGFA",
+      "PDGFB",
+      "PDGFRA",
+      "PDGFRB",
+      "PLXNA2",
+      "PLXNB1",
+      "PTCH1",
+      "PTCH2",
+      "RELN",
+      "ROBO1",
+      "ROBO2",
+      "SEMA3A",
+      "SEMA3F",
+      "SEMA4D",
+      "SEMA6A",
+      "SHH",
+      "SLIT1",
+      "SLIT2",
+      "SLIT3",
+      "TGFA",
+      "TGFB1",
+      "TGFB2",
+      "TGFBR1",
+      "TGFBR2",
+      "TNF",
+      "TNFRSF1A",
+      "VEGFA",
+      "VEGFB",
+      "VLDLR",
+      "VTN",
+      "WNT1",
+      "WNT3A",
+      "WNT5A",
+      "WNT7A"
+    ],
+    "solver": "2a6841164acdc771ebc8bcddb24ac766f17adea723852478dd8db6599f5cb132",
+    "full": {
+      "matrix_hash": "a05d51bb23f31684d9c6cb1ca635873cb0b5812b72502156d51468c87c99cf3c",
+      "raw_top_three": [
+        [
+          3929407.1999999997,
+          "NCAM1",
+          "NCAM1",
+          0.85
+        ],
+        [
+          719436.0,
+          "L1CAM",
+          "L1CAM",
+          0.8
+        ],
+        [
+          547880.2000000001,
+          "NTNG1",
+          "NTRK2",
+          0.95
+        ]
+      ],
+      "rank_count": 68,
+      "total": 7635262.180000002,
+      "removed": 547880.2000000001
+    },
+    "omit": {
+      "matrix_hash": "26dcaa6cdb93df6641440c378b5812c426175b8b23ec02c8abd850052bd8707d",
+      "raw_top_three": [
+        [
+          3929407.1999999997,
+          "NCAM1",
+          "NCAM1",
+          0.85
+        ],
+        [
+          719436.0,
+          "L1CAM",
+          "L1CAM",
+          0.8
+        ],
+        [
+          444205.44000000006,
+          "BDNF",
+          "NTRK2",
+          0.92
+        ]
+      ],
+      "rank_count": 67,
+      "total": 7087381.980000001,
+      "removed": 0
+    }
+  },
+  "results": [
+    {
+      "arm": "fgw",
+      "gamma": 0.0,
+      "prior": "fgw",
+      "key": "220ecefa98491b34ec3f692779461b24e4f7b6fecc25e92466483a8064406baa",
+      "metrics": {
+        "entropy": 7.493842631467723,
+        "soft_acc": 0.6098081023454158,
+        "soft_ari": 0.4310789177977648,
+        "same_mass": 0.3881532041189718
+      },
+      "correct": 2574,
+      "S9_match": true,
+      "minus_S9": {
+        "entropy": 0.0,
+        "soft_acc": 0.0,
+        "soft_ari": 0.0,
+        "same_mass": 0.0
+      },
+      "marginal_errors": [
+        2.168404344971009e-19,
+        1.1289124333426197e-09
+      ],
+      "updates": 16,
+      "plan_hash": "20fef6c8b6482719be522a5c3edaa2fcdf786e94aa5e24d11789139d6d79eebe"
+    },
+    {
+      "arm": "full10",
+      "gamma": 0.1,
+      "prior": "full",
+      "key": "a407d3c5ddce0e8389c7de5544122b1666a2e726a1874674257004583f7ab23b",
+      "metrics": {
+        "entropy": 6.413474653252549,
+        "soft_acc": 0.6053067993366501,
+        "soft_ari": 0.4103945859669251,
+        "same_mass": 0.3885451676142767
+      },
+      "correct": 2555,
+      "S9_match": true,
+      "minus_S9": {
+        "entropy": 0.0,
+        "soft_acc": 0.0,
+        "soft_ari": 0.0,
+        "same_mass": 0.0
+      },
+      "marginal_errors": [
+        2.710505431213761e-19,
+        1.7242714203875072e-09
+      ],
+      "updates": 17,
+      "plan_hash": "65e2cf41b2fdfc6f4c5fa5bd3906d542f80fcfc7d9f807f0463792d8c542735b"
+    },
+    {
+      "arm": "omit10",
+      "gamma": 0.1,
+      "prior": "omit",
+      "key": "7ea0646fe81a65821850a898de1ed467bafad8fff83a90e68564455e2f0bdcb2",
+      "metrics": {
+        "entropy": 6.40044349647819,
+        "soft_acc": 0.603411513859275,
+        "soft_ari": 0.4092953668521379,
+        "same_mass": 0.3892167044224982
+      },
+      "correct": 2547,
+      "S9_match": false,
+      "minus_S9": {
+        "entropy": -0.013031156774358621,
+        "soft_acc": -0.0018952854773750527,
+        "soft_ari": -0.0010992191147871644,
+        "same_mass": 0.0006715368082215178
+      },
+      "marginal_errors": [
+        2.710505431213761e-19,
+        1.6803085120954252e-09
+      ],
+      "updates": 17,
+      "plan_hash": "9d9a2855c328a558306a80cb31104d8f672c57b2d6b13afb2ad4dd866228d1f6",
+      "changed": 35,
+      "gained": 7,
+      "lost": 15,
+      "minus_full": {
+        "entropy": -0.013031156774358621,
+        "soft_acc": -0.0018952854773750527,
+        "soft_ari": -0.0010992191147871644,
+        "same_mass": 0.0006715368082215178
+      }
+    },
+    {
+      "arm": "full05",
+      "gamma": 0.05,
+      "prior": "full",
+      "key": "17ad58cd97c281b6a67ed951470efeda87a7cbb00c94e90cec1d60e62a9f147f",
+      "metrics": {
+        "entropy": 7.1006833442942385,
+        "soft_acc": 0.6107557450841032,
+        "soft_ari": 0.4318747157675152,
+        "same_mass": 0.39113942971015925
+      },
+      "correct": 2578,
+      "S9_match": true,
+      "minus_S9": {
+        "entropy": 0.0,
+        "soft_acc": 0.0,
+        "soft_ari": 0.0,
+        "same_mass": 0.0
+      },
+      "marginal_errors": [
+        1.8973538018496328e-19,
+        1.601669131904345e-09
+      ],
+      "updates": 16,
+      "plan_hash": "1418ec27e586d96055266899e31bd7664b50b70329b42bdcd69a6a3e5c9656ba"
+    },
+    {
+      "arm": "omit05",
+      "gamma": 0.05,
+      "prior": "omit",
+      "key": "1120e18a2139ca01faef4542111f112bde0b99d75364057a94d959c01d5e79d4",
+      "metrics": {
+        "entropy": 7.097431326462627,
+        "soft_acc": 0.6121772091921346,
+        "soft_ari": 0.43238686809891097,
+        "same_mass": 0.3913854718471616
+      },
+      "correct": 2584,
+      "S9_match": false,
+      "minus_S9": {
+        "entropy": -0.0032520178316115533,
+        "soft_acc": 0.001421464108031345,
+        "soft_ari": 0.0005121523313957876,
+        "same_mass": 0.0002460421370023558
+      },
+      "marginal_errors": [
+        2.168404344971009e-19,
+        1.5800440328404657e-09
+      ],
+      "updates": 16,
+      "plan_hash": "44f0e26131f030291cb3472dfde6b5289c25498f64d2adf6f9eee6b028a464e8",
+      "changed": 11,
+      "gained": 7,
+      "lost": 1,
+      "minus_full": {
+        "entropy": -0.0032520178316115533,
+        "soft_acc": 0.001421464108031345,
+        "soft_ari": 0.0005121523313957876,
+        "same_mass": 0.0002460421370023558
+      }
+    }
+  ],
+  "checks": {
+    "fgw": {
+      "reviewed_key": "220ecefa98491b34ec3f692779461b24e4f7b6fecc25e92466483a8064406baa",
+      "max_score_error": 1.5987211554602254e-14,
+      "tied_votes": 0,
+      "relative_plan_change": 9.485983064343171e-06,
+      "inner_steps": 630,
+      "max_inner_steps": 40
+    },
+    "full10": {
+      "reviewed_key": "a407d3c5ddce0e8389c7de5544122b1666a2e726a1874674257004583f7ab23b",
+      "max_score_error": 2.042810365310288e-14,
+      "tied_votes": 0,
+      "relative_plan_change": 6.347629637313732e-06,
+      "inner_steps": 680,
+      "max_inner_steps": 40
+    },
+    "omit10": {
+      "reviewed_key": "7ea0646fe81a65821850a898de1ed467bafad8fff83a90e68564455e2f0bdcb2",
+      "max_score_error": 9.769962616701378e-15,
+      "tied_votes": 0,
+      "relative_plan_change": 6.691164003124304e-06,
+      "inner_steps": 680,
+      "max_inner_steps": 40
+    },
+    "full05": {
+      "reviewed_key": "17ad58cd97c281b6a67ed951470efeda87a7cbb00c94e90cec1d60e62a9f147f",
+      "max_score_error": 6.217248937900877e-15,
+      "tied_votes": 0,
+      "relative_plan_change": 9.529162958523088e-06,
+      "inner_steps": 640,
+      "max_inner_steps": 40
+    },
+    "omit05": {
+      "reviewed_key": "1120e18a2139ca01faef4542111f112bde0b99d75364057a94d959c01d5e79d4",
+      "max_score_error": 1.0658141036401503e-14,
+      "tied_votes": 0,
+      "relative_plan_change": 9.61202574881047e-06,
+      "inner_steps": 630,
+      "max_inner_steps": 40
+    }
+  }
+}
