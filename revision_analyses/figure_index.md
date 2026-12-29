@@ -1,8 +1,10 @@
 # Sources for figures changed in the revised paper
 
-The revised manuscript and online Supporting Material contain the final artwork. The 19 entries below identify figures that changed since initial submission. Figure 5 retains the original manuscript image. The repository preserves earlier figure files and plotting inputs. The archived renderers do not reproduce every typesetting change in the final artwork.
+The revised manuscript and online Supporting Material contain the final artwork. The 19 entries below identify figures that changed since initial submission. Figure 5 retains the image from the original manuscript. The [archived Figure 5](../figures/current_release/assets/F5.png) includes four panel subtitles omitted from the manuscript image. Both versions show the same plotted data. The repository preserves earlier figure files and plotting inputs. The archived renderers do not reproduce every typesetting change in the final artwork.
 
 For the earlier images, the [main figure renderer](../figures/render_current.py) and [supporting figure renderer](../figures/render_supplement.py) accept `--figure`, `--mode` and a new `--output-dir` outside the repository. Mode `asset` copies the archived PNG. Mode `records`, where supported, draws the specified content from saved inputs. The [image index](../figures/current_release/FINAL_PAPER_IMAGE_INDEX.csv) identifies the archived PNGs by hash. For example, `python figures/render_current.py --figure F3 --mode records --output-dir ../archived-F3` draws the earlier Figure 3 from the repository root.
+
+The Figure 2 reconstruction records retain the checksum of the source used at the time. The current [plotting script](../experiments/lrot_prototype.py) uses raw strings for four gamma labels. The labels and calculations are unchanged.
 
 | Figure | What the repository provides | What changed in the paper |
 |---|---|---|
