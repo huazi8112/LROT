@@ -6,11 +6,11 @@
   "current_verification": "provenance/reproduction_acceptance/summary.json",
   "full_repository_end_to_end_certified": false,
   "companion_attachments_SHA256": {
-    "LROT_Supplementary_Tables_S11_S12.xlsx": "265e68bc7d5cd31447643380455a4e8f5f1aa8d4e73abd729c742bb397fc44ea",
+    "LROT_Supplementary_Tables_S11_S12.xlsx": "68aa7a5ac9f94fc48ad2f9549b4084a56f69240d52f7784e90d4088f97325899",
     "Supplementary_File_S2_synthetic_seed_pairs.csv": "f3375d3e4817316bb623ace6b47ccdc3d7a20eb82ad04e1fcaa2e3b4ad272183",
     "Supplementary_File_S3_parameter_index.csv": "63596e2d0d445eea037984f3a77b8c9ff958f9e97986af35b231bc1c999f5e84",
     "Supplementary_File_S4_parameter_records.csv": "4e67c898f4665355541c244f33fe40e669a1c45df4189f88e10c1edf7a0a9b62",
-    "Supplementary_File_S5_revision_analyses.xlsx": "b4c0b86455b0c40117a345ba9e3fa575eca160e348072c2054d0f22109cd87d4"
+    "Supplementary_File_S5_revision_analyses.xlsx": "08718a573a727d050912688ffbaa9a5c3bc51094c298533a1cbe12241bbc616f"
   },
   "third_party_resource_permissions": "Resource-specific upstream declarations and notices are recorded in data/external_sources.json: STAligner source MIT, matching CellChat source GPL-3. CellChat binaries remain external; project MIT does not relicense them. Other unresolved resource histories remain scoped in their original evidence.",
   "third_party_resource_public_redistribution_approved": false,
@@ -39,12 +39,12 @@
     "bundled_file_sha256": {
       "data/go/go-basic.obo": "b08d45b268b8c24ccb2513dbbbc7d4df9f6521c099b413f79eb31e06e0fa3bcc",
       "data/go/mgi.gaf.gz": "9b7613f786f9f805531a8f6768f310220d28c82095f938e1212c86f39596ce30",
-      "supplementary_files/LROT_Supplementary_Tables_S11_S12.xlsx": "265e68bc7d5cd31447643380455a4e8f5f1aa8d4e73abd729c742bb397fc44ea",
+      "supplementary_files/LROT_Supplementary_Tables_S11_S12.xlsx": "68aa7a5ac9f94fc48ad2f9549b4084a56f69240d52f7784e90d4088f97325899",
       "lrot_output/s23_support/Supplementary_File_S2_synthetic_seed_pairs.csv": "f3375d3e4817316bb623ace6b47ccdc3d7a20eb82ad04e1fcaa2e3b4ad272183",
       "supplementary_files/Supplementary_File_S2_synthetic_seed_pairs.csv": "f3375d3e4817316bb623ace6b47ccdc3d7a20eb82ad04e1fcaa2e3b4ad272183",
       "supplementary_files/Supplementary_File_S3_parameter_index.csv": "63596e2d0d445eea037984f3a77b8c9ff958f9e97986af35b231bc1c999f5e84",
       "supplementary_files/Supplementary_File_S4_parameter_records.csv": "4e67c898f4665355541c244f33fe40e669a1c45df4189f88e10c1edf7a0a9b62",
-      "supplementary_files/Supplementary_File_S5_revision_analyses.xlsx": "b4c0b86455b0c40117a345ba9e3fa575eca160e348072c2054d0f22109cd87d4"
+      "supplementary_files/Supplementary_File_S5_revision_analyses.xlsx": "08718a573a727d050912688ffbaa9a5c3bc51094c298533a1cbe12241bbc616f"
     },
     "raw_tissue_and_CellChatDB_binaries_external": true
   },

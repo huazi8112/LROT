@@ -126,7 +126,7 @@ LROT 代码包文件清单（430 个文件，397.5 MB）
      127.2 KB  figures/current_release/components/F8_B.png
      106.5 KB  figures/current_release/components/F8_C.png
        2.7 KB  figures/current_release/evidence/F2_composition_record_release.json
-      88.6 KB  figures/current_release/figure_manifest.json
+      88.7 KB  figures/current_release/figure_manifest.json
        4.0 KB  figures/current_release/inputs/F2_four_gamma_histories_current_code.npz
        1.7 KB  figures/current_release/inputs/F2_reconstruction_notes.md
       10.0 KB  figures/current_release/inputs/F2_reconstruction_record_release.json
@@ -402,20 +402,20 @@ LROT 代码包文件清单（430 个文件，397.5 MB）
        8.8 KB  revision_analyses/benchmarks/measure_staligner.py
       12.4 KB  revision_analyses/benchmarks/parameter_records.py
        2.5 KB  revision_analyses/benchmarks/resource_table.py
-       9.0 KB  revision_analyses/figure_index.md
+       9.4 KB  revision_analyses/figure_index.md
        2.3 KB  revision_analyses/gamma/README.md
        7.5 KB  revision_analyses/gamma/validate_gamma.py
        2.7 KB  revision_analyses/orientation/README.md
        5.0 KB  revision_analyses/orientation/reconstruct.py
       13.8 KB  revision_analyses/orientation/score_orientation.py
        3.1 KB  revision_analyses/paired_accuracy.py
-       9.9 KB  revision_analyses/prior/README.md
+      10.5 KB  revision_analyses/prior/README.md
        9.4 KB  revision_analyses/prior/fullscale_results.json
-       8.0 KB  revision_analyses/prior/priors.py
-      11.4 KB  revision_analyses/prior/refit_dlpfc.py
+       9.3 KB  revision_analyses/prior/priors.py
+      11.5 KB  revision_analyses/prior/refit_dlpfc.py
        8.9 KB  revision_analyses/prior/refit_fullscale.py
-       8.2 KB  revision_analyses/prior/refit_mouse.py
-       2.4 KB  revision_analyses/prior/test_priors.py
+       8.3 KB  revision_analyses/prior/refit_mouse.py
+       5.2 KB  revision_analyses/prior/test_priors.py
       63.5 KB  supplementary_files/LROT_Supplementary_Tables_S11_S12.xlsx
        1.2 KB  supplementary_files/Supplementary_File_S2_synthetic_seed_pairs.csv
       10.3 KB  supplementary_files/Supplementary_File_S3_parameter_index.csv
