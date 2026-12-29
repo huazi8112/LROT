@@ -273,8 +273,12 @@ def compute_lr_strength_human(slice_A, slice_B, lr_db, scale=10.0):
     
     # 归一化
     S_min, S_max = S.min(), S.max()
+    if not (np.isfinite(S_min) and np.isfinite(S_max)):
+        raise ValueError("Nonfinite LR strengths")
     if S_max > S_min:
         S = (S - S_min) / (S_max - S_min)
+    else:
+        S.fill(0.0)
     
     pair_contributions.sort(reverse=True)
     top_pairs = [(l, r, w) for _, l, r, w in pair_contributions[:10]]

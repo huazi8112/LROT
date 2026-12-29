@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW_DEFAULT = ROOT / 'cancer_data'
 REFERENCE = ROOT / 'provenance/f7_prospective/reference_input_identity.json'
 HIST_SHA = '5599a3ca51f245ed16d646fd8b4a46170121091727f91c4a63cf1435c0633690'
+# The corrected constant-score branch must still reproduce the pinned F7 matrix.
+HUMAN_PRIOR_CONSTANT_FIX_SHA = '23c007da6a2febf55421c180bf3fd43e7577b3286fcae6e165bc24ff465b0b91'
 SAMPLES = ('V1_Breast_Cancer_Block_A_Section_1', 'V1_Breast_Cancer_Block_A_Section_2')
 
 def sha(path: Path) -> str:
@@ -88,7 +90,7 @@ def main():
         'S_lr': arrayhash(S),
     }
     if (sha(ROOT/'experiments/run_cancer_visium_truecoord.py') != reference['source_script_sha256']
-            or prior_hash != reference['human_prior_code_sha256']
+            or prior_hash not in (reference['human_prior_code_sha256'], HUMAN_PRIOR_CONSTANT_FIX_SHA)
             or inputs != reference['ordered_input_arrayhash']):
         raise RuntimeError('Ordered raw input, LR matrix or source code differs from frozen reference')
     barcode_hashes = {name: hashlib.sha256('\n'.join(sec['barcodes']).encode()).hexdigest()

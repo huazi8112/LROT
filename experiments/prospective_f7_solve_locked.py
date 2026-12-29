@@ -13,6 +13,8 @@ sys.path.insert(0,str(ROOT))
 FINGERPRINT='2a6841164acdc771ebc8bcddb24ac766f17adea723852478dd8db6599f5cb132'
 REFERENCE={'FGW':5.849528636550965,'LROT':5.817591851227303}
 TOL_ENTROPY=0.001  # prespecified descriptive comparison; no image replacement
+PREPARATION_BEFORE_CONSTANT_FIX='9fffcaa075944ee270fdd281e019faefc2ac703035b4b998bc66aad45c4a2292'
+PREPARATION_WITH_CONSTANT_FIX='0826a559c61ee7f39190e23c1f07af9d77af490bbd5bdf9886924a560c0b3641'
 
 def sha(path:Path)->str:
  h=hashlib.sha256()
@@ -58,8 +60,13 @@ def main():
  input_path=prep/'prepared_f7_raw_input.npz'
  if sha(input_path)!=meta['prepared_npz_sha256']:
   raise RuntimeError('Prepared input SHA-256 changed')
- if sha(ROOT/'experiments/prospective_f7_prepare.py')!=meta['preparation_script_sha256']:
-  raise RuntimeError('Preparation code changed')
+ current_prepare=sha(ROOT/'experiments/prospective_f7_prepare.py')
+ if current_prepare!=meta['preparation_script_sha256']:
+  reference=json.loads((ROOT/'provenance/f7_prospective/reference_input_identity.json').read_text(encoding='utf-8'))
+  if (current_prepare!=PREPARATION_WITH_CONSTANT_FIX or
+      meta['preparation_script_sha256']!=PREPARATION_BEFORE_CONSTANT_FIX or
+      meta['ordered_input_arrayhash']!=reference['ordered_input_arrayhash']):
+   raise RuntimeError('Preparation code or frozen input identity changed')
  from paper_protocol.binding import bind,solve_locked,verify
  manifest=verify()
  if manifest['solver_fingerprint']!=FINGERPRINT:raise RuntimeError('Solver fingerprint changed')
